@@ -14,7 +14,7 @@
   const PROYECTOS = {
     Residencial: { id: 623, gracias: "gracias-residencial.html" },
     Hotelero: { id: 631, gracias: "gracias-hotelero.html" },
-    Senior: { id: 632, gracias: "gracias-senior.html" },
+    Senior: { id: 632, gracias: "_gracias-senior.html" }, // Senior pages hidden for now (_ prefix)
   };
 
   // Extra CRM fields (same ids as the reference integration)
