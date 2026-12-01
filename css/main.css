@@ -2513,6 +2513,29 @@ select.intro__field {
 .theme-residencial .tipos__label {
     font-size: clamp(12px, 1.15vw, 17px);
 }
+/* Typologies with a "Valor" column: wider row, the price gets more room */
+.tipos .typology-specs--valor {
+    max-width: 1100px;
+}
+.typology-specs__item--valor {
+    flex: 1.6;
+}
+@media (max-width: 640px) {
+    /* Price takes the full first row, the other 4 specs stay 2 x 2 */
+    .typology-specs--valor .typology-specs__item--valor {
+        flex: 0 0 100%;
+        padding: 0;
+    }
+    .typology-specs--valor .typology-specs__item:nth-child(2),
+    .typology-specs--valor .typology-specs__item:nth-child(4) {
+        padding-left: 0;
+        border-left: none;
+    }
+    .typology-specs--valor .typology-specs__item:nth-child(3),
+    .typology-specs--valor .typology-specs__item:nth-child(5) {
+        border-left: 1px solid rgba(35, 33, 32, 0.5);
+    }
+}
 /* Second, smaller line under a value (e.g. "+ Balcón") */
 .typology-specs__extra {
     display: block;

@@ -161,11 +161,12 @@
           projectId: proyecto.id,
           camposAdicionalesVisita: [
             { IdCampo: CAMPO_PLAZO, Valor: valorPlazo },
-            // "Me interesa comprar para" (valorProposito) has no IdCampo yet
           ].concat(
             valorApartamento ? [{ IdCampo: CAMPO_APARTAMENTO, Valor: valorApartamento }] : []
           ),
           fuenteReg: "Landing Estación 77 " + modo,
+          // "Me interesa comprar para": VIVIENDA / INVERSION
+          tipoCompra: valorProposito,
           utm_source: utmSource,
           utm_medium: utmMedium,
           utm_campaign: utmCampaign,
