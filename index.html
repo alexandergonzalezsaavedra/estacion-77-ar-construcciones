@@ -379,7 +379,7 @@
                 id="registro"
                 data-reveal
               >
-                <form class="intro__form" data-proyecto="Residencial">
+                <form class="intro__form">
                   <h3 class="intro__form-title">CONOCE ESTACIÓN 77</h3>
                   <fieldset class="intro__fieldset">
                     <legend class="intro__form-legend">
@@ -425,6 +425,41 @@
                       placeholder="Teléfono / Celular*"
                       aria-label="Teléfono o celular"
                     />
+
+                    <select
+                      class="intro__field"
+                      id="apartamento"
+                      name="apartamento"
+                      aria-label="Me interesa un apartamento"
+                      required
+                    >
+                      <option
+                        value=""
+                        disabled
+                        selected
+                      >
+                        Me interesa un Apartamento:*
+                      </option>
+                      <optgroup label="RESIDENCIAL DE 69.5 m² A 105 m²">
+                        <option value="Residencial de 69.5 m2">Residencial de 69.5 m²</option>
+                        <option value="Residencial de 72.5 m2">Residencial de 72.5 m²</option>
+                        <option value="Residencial de 91 m2">Residencial de 91 m²</option>
+                        <option value="Residencial de 105 m2">Residencial de 105 m²</option>
+                      </optgroup>
+                      <optgroup label="HOTELERO DE 29.5 m² A 60.5 m²">
+                        <option value="Hotelero de 29.5 m2 + Balcon">Hotelero de 29.5 m² + Balcón</option>
+                        <option value="Hotelero de 42.5 m2 + Balcon">Hotelero de 42.5 m² + Balcón</option>
+                        <option value="Hotelero de 60.5 m2 + Balcon">Hotelero de 60.5 m² + Balcón</option>
+                      </optgroup>
+                      <!-- Senior oculto temporalmente (_senior.html)
+                      <optgroup label="SENIOR DE 43 m² A 98 m²">
+                        <option value="Senior de 43 m2">Senior de 43 m²</option>
+                        <option value="Senior de 68 m2">Senior de 68 m²</option>
+                        <option value="Senior de 96 m2">Senior de 96 m²</option>
+                        <option value="Senior de 98 m2">Senior de 98 m²</option>
+                      </optgroup>
+                      -->
+                    </select>
                     <select
                       class="intro__field"
                       id="proposito"
