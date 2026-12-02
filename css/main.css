@@ -2757,7 +2757,8 @@ select.intro__field {
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 12px;
-    padding: 18px 0;
+    padding-top: 18px;
+    padding-bottom: 18px;
     font-family: var(--font-led);
     font-size: 14px;
     letter-spacing: 0.08em;
@@ -2768,6 +2769,15 @@ select.intro__field {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+}
+a.site-footer__tag {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+a.site-footer__tag:hover,
+a.site-footer__tag:focus-visible {
+    color: var(--red-color);
 }
 .site-footer__tag em {
     font-style: normal;
@@ -2792,6 +2802,15 @@ select.intro__field {
     }
     .site-footer__tags {
         justify-content: flex-start;
+    }
+    /* Keep the text out from under the floating WhatsApp button */
+    .site-footer__tags-inner {
+        justify-content: flex-start;
+        column-gap: 20px;
+        row-gap: 10px;
+        padding-right: 96px;
+        min-height: 92px;
+        align-content: center;
     }
 }
 
