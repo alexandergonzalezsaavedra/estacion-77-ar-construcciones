@@ -2536,9 +2536,14 @@ select.intro__field {
         flex: 0 0 100%;
         padding: 0;
     }
+    /* Equal halves with the same padding, so both columns and the
+       dividers line up row to row */
+    .typology-specs--valor .typology-specs__item:not(.typology-specs__item--valor) {
+        flex: 0 0 50%;
+        padding: 0 8px;
+    }
     .typology-specs--valor .typology-specs__item:nth-child(2),
     .typology-specs--valor .typology-specs__item:nth-child(4) {
-        padding-left: 0;
         border-left: none;
     }
     .typology-specs--valor .typology-specs__item:nth-child(3),
@@ -2547,9 +2552,6 @@ select.intro__field {
     }
     .tipos .typology-specs--valor .typology-specs__value {
         font-size: 15px;
-    }
-    .tipos .typology-specs--valor .typology-specs__item--valor .typology-specs__value {
-        font-size: 18px;
     }
 }
 /* Second, smaller line under a value (e.g. "+ Balcón") */
