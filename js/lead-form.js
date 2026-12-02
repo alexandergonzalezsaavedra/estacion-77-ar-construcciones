@@ -12,9 +12,9 @@
 
   // Option values start with the mode name ("Residencial de 69.5 m2", ...)
   const PROYECTOS = {
-    Residencial: { id: 623, gracias: "gracias-residencial.html" },
-    Hotelero: { id: 631, gracias: "gracias-hotelero.html" },
-    Senior: { id: 632, gracias: "_gracias-senior.html" }, // Senior pages hidden for now (_ prefix)
+    Residencial: { id: 623, gracias: "/gracias-residencial" },
+    Hotelero: { id: 631, gracias: "/gracias-hotelero" },
+    Senior: { id: 632, gracias: "/_gracias-senior" }, // Senior pages hidden for now (_ prefix)
   };
 
   // Extra CRM fields (same ids as the reference integration)
