@@ -1,11 +1,11 @@
-// Hamburger menu (below 1200px, where the header pills don't fit):
+// Hamburger menu (below 1300px, where the header pills don't fit):
 // opens a panel under the header with the links to each project.
 (function () {
   const toggle = document.querySelector("[data-menu-toggle]");
   const menu = document.querySelector("[data-menu]");
   if (!toggle || !menu) return;
 
-  const desktop = window.matchMedia("(min-width: 1200px)");
+  const desktop = window.matchMedia("(min-width: 1300px)");
 
   function setOpen(open) {
     menu.hidden = !open;

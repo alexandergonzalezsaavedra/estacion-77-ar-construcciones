@@ -140,6 +140,21 @@
     --track: #0f3a32;
     --spec-value: #00a174; /* spec figures green from the design PDF */
 }
+/* Oficinas / Comercial interest pages (oficinas.html / comercial.html) */
+.theme-oficinas {
+    --accent: #ca6a2d;
+    --accent-soft: #e0a27a;
+    --accent-ink: #ca6a2d;
+    --hero-fade-mid: #e3d6cc;
+    --hero-fade: #dfa57f;
+}
+.theme-comercial {
+    --accent: #005037;
+    --accent-soft: #4f8f78;
+    --accent-ink: #005037;
+    --hero-fade-mid: #d3ddd6;
+    --hero-fade: #6fa592;
+}
 /* Texts that keep Neue Haas Display in the design */
 .intro__form,
 .intro__description,
@@ -184,26 +199,27 @@ body {
     height: 58px;
     width: auto;
 }
-/* Pills menu: only where it fits next to both logos (see the 1200px rule
-   below). On smaller screens the same three pills are shown in the hero. */
+/* Pills menu: only where it fits next to both logos (see the 1300px rule
+   below). On smaller screens the same pills are shown in the hero. */
 .site-header__nav {
     display: none;
     align-items: center;
-    gap: clamp(12px, 1.5vw, 20px);
+    gap: clamp(10px, 1vw, 16px);
     animation: header-nav-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 }
+/* Capped so the four pills and both logos fit the 1280px container */
 .site-header__nav .mode-pill {
-    font-size: clamp(13px, 1.1vw, 16px);
-    padding: 0.85em 1.4em;
+    font-size: clamp(13px, 1.1vw, 15px);
+    padding: 0.85em 1.1em;
 }
-/* From 1200px (13" laptops and up): below that the pills plus both logos
+/* From 1300px (four pills): below that the pills plus both logos
    overflow and cut off the Metro logo; the hero shows the pills instead. */
-@media (min-width: 1200px) {
+@media (min-width: 1300px) {
     .site-header__nav {
         display: flex;
     }
 }
-/* ===== Hamburger menu (below 1200px, js/mobile-menu.js) ===== */
+/* ===== Hamburger menu (below 1300px, js/mobile-menu.js) ===== */
 .site-header__toggle {
     flex: none;
     display: inline-flex;
@@ -275,7 +291,7 @@ body {
         transform: none;
     }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1300px) {
     .site-header__toggle,
     .site-header__mobile {
         display: none !important;
@@ -499,11 +515,10 @@ body {
     transform: translateY(18px);
     will-change: transform, opacity;
 }
-/* Desktop (incl. 13" laptops ~1200–1280px): the three pills stay on one
-   line, sized to the column so they fit. Phones/tablets may still wrap. */
+/* Desktop: pills sized to the column; with four pills they may wrap onto a
+   second centered line. */
 @media (min-width: 1024px) {
     .hero-banner__modes {
-        flex-wrap: nowrap;
         gap: clamp(10px, 1.2vw, 22px);
     }
     .hero-banner__modes .mode-pill {
@@ -545,6 +560,12 @@ body {
 .mode-pill--senior {
     --mode-color: #00a36c;
 }
+.mode-pill--oficinas {
+    --mode-color: #ca6a2d;
+}
+.mode-pill--comercial {
+    --mode-color: #005037;
+}
 a.mode-pill {
     transition: background-color 0.25s ease, color 0.25s ease;
 }
@@ -571,13 +592,21 @@ a.mode-pill.is-active:hover .mode-pill__dot {
 .mode-pill--hotelero.is-active,
 a.mode-pill--hotelero.is-active:hover,
 .mode-pill--senior.is-active,
-a.mode-pill--senior.is-active:hover {
+a.mode-pill--senior.is-active:hover,
+.mode-pill--oficinas.is-active,
+a.mode-pill--oficinas.is-active:hover,
+.mode-pill--comercial.is-active,
+a.mode-pill--comercial.is-active:hover {
     color: #fff;
 }
 .mode-pill--hotelero.is-active .mode-pill__dot,
 a.mode-pill--hotelero.is-active:hover .mode-pill__dot,
 .mode-pill--senior.is-active .mode-pill__dot,
-a.mode-pill--senior.is-active:hover .mode-pill__dot {
+a.mode-pill--senior.is-active:hover .mode-pill__dot,
+.mode-pill--oficinas.is-active .mode-pill__dot,
+a.mode-pill--oficinas.is-active:hover .mode-pill__dot,
+.mode-pill--comercial.is-active .mode-pill__dot,
+a.mode-pill--comercial.is-active:hover .mode-pill__dot {
     background: #fff;
 }
 /* ===== Hero: living-mode landings (residencial / hotelero / senior) =====
@@ -1128,6 +1157,30 @@ select.intro__field {
     color: var(--darkred-color);
     font-size: var(--fs-small);
     line-height: 1.4;
+}
+
+/* ===== Interest pages (oficinas.html / comercial.html) =====
+   Same layout as the thank-you pages, with the form in the image column. */
+.interest .intro__content-form {
+    animation: res-hero-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+.interest-form__trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+.interest-form__done-title {
+    margin: 12px 0 8px;
+    font-size: var(--fs-subtitle);
+    font-weight: 700;
+    color: var(--accent-ink);
+}
+.interest-form__done-text {
+    margin: 0 0 12px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
 }
 
 /* ===== Thank-you pages (gracias-*.html) =====
@@ -2283,6 +2336,10 @@ select.intro__field {
 }
 .tipos__word {
     position: relative;
+}
+/* Clear gap between "Tipos" and "de" (the dot otherwise reads as no space) */
+.tipos__word--dot-br {
+    margin-left: 0.2em;
 }
 .tipos__word::before {
     content: "";
