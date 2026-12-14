@@ -9,8 +9,8 @@
   // URL of the deployed Apps Script web app (ends in /exec)
   const SHEET_URL = "";
 
-  // How the thank-you message names each project
-  const QUE = { Oficinas: "las oficinas", Comercial: "los locales comerciales" };
+  // Thank-you page of each project
+  const GRACIAS = { Oficinas: "/gracias-oficinas", Comercial: "/gracias-comercial" };
 
   const nombre = form.querySelector("#nombre");
   const correo = form.querySelector("#email");
@@ -74,20 +74,10 @@
     validarTelefono();
   });
 
-  // Replaces the form fields with the thank-you message
+  // Goes to the project's thank-you page (shows the first name, as text only)
   function mostrarGracias(primerNombre) {
-    const fieldset = form.querySelector(".intro__fieldset");
-    fieldset.innerHTML = "";
-    const titulo = document.createElement("p");
-    titulo.className = "interest-form__done-title";
-    titulo.textContent = "¡Gracias" + (primerNombre ? ", " + primerNombre : "") + "!";
-    const texto = document.createElement("p");
-    texto.className = "interest-form__done-text";
-    texto.textContent =
-      "Recibimos tu registro. Te contactaremos apenas tengamos más información de " +
-      (QUE[form.dataset.interes] || "este proyecto") +
-      " en Estación 77.";
-    fieldset.append(titulo, texto);
+    const params = new URLSearchParams({ name: primerNombre });
+    location.replace((GRACIAS[form.dataset.interes] || "/") + "?" + params.toString());
   }
 
   let enviando = false;

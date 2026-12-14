@@ -1171,17 +1171,6 @@ select.intro__field {
     height: 1px;
     opacity: 0;
 }
-.interest-form__done-title {
-    margin: 12px 0 8px;
-    font-size: var(--fs-subtitle);
-    font-weight: 700;
-    color: var(--accent-ink);
-}
-.interest-form__done-text {
-    margin: 0 0 12px;
-    font-size: var(--fs-body);
-    line-height: var(--lh-body);
-}
 
 /* ===== Thank-you pages (gracias-*.html) =====
    Same hero language as the landing: beige fading into the mode color,
