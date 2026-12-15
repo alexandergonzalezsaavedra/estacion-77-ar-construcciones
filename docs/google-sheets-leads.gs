@@ -1,8 +1,9 @@
 /**
- * Estación 77 – Oficinas / Comercial interest leads -> Google Sheet.
+ * Estación 77 – Comercial interest leads -> Google Sheet.
+ * (Oficinas leads go to Sinco, project 632, through js/lead-form.js.)
  *
  * Setup (once):
- * 1. Create a Google Sheet (e.g. "Leads Estación 77 Oficinas y Comercial").
+ * 1. Create a Google Sheet (e.g. "Leads Estación 77 Comercial").
  * 2. In the Sheet: Extensions > Apps Script. Paste this whole file, save.
  * 3. Deploy > New deployment > type "Web app":
  *      Execute as: Me
@@ -10,8 +11,7 @@
  *    Authorize when asked and copy the Web app URL (ends in /exec).
  * 4. Paste that URL in js/interest-form.js -> SHEET_URL.
  *
- * Each lead goes to the tab named after the project ("Oficinas" or
- * "Comercial"); the tab and its header row are created on the first lead.
+ * Leads go to the "Comercial" tab, created with its header row on the first lead.
  * After editing this script, use Deploy > Manage deployments > Edit >
  * Version: New version, so the same URL keeps working.
  */
@@ -27,7 +27,7 @@ var COLUMNAS = [
   "utm_campaign",
   "Página",
 ];
-var PESTANAS = ["Oficinas", "Comercial"];
+var PESTANAS = ["Comercial"];
 var REGEX_CORREO = /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,185}\.[A-Za-z]{2,}$/;
 var REGEX_TELEFONO = /^[0-9]{10}$/;
 

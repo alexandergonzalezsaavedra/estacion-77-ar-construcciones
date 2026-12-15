@@ -198,7 +198,7 @@
         </nav>
     </header>
     <main>
-      <!-- Interest registration (leads go to a Google Sheet, js/interest-form.js) -->
+      <!-- Interest registration (leads go to Sinco, project 632, js/lead-form.js) -->
       <section class="thanks interest">
         <div class="thanks__inner container mx-auto px-6 md:px-8">
           <div class="thanks__content">
@@ -227,8 +227,7 @@
           >
             <form
               class="intro__form"
-              data-interest-form
-              data-interes="Oficinas"
+              data-proyecto="Oficinas"
             >
               <h2 class="intro__form-title">OFICINAS ESTACIÓN 77</h2>
               <fieldset class="intro__fieldset">
@@ -292,19 +291,26 @@
                   </option>
                   <option value="USO PROPIO">Uso propio</option>
                   <option value="INVERSION">Inversión</option>
-                  <option value="ARRIENDO">Arriendo</option>
                 </select>
-
-                <!-- Honeypot: hidden from people, bots fill it -->
-                <input
-                  class="interest-form__trap"
-                  type="text"
-                  id="empresa_web"
-                  name="empresa_web"
-                  tabindex="-1"
-                  autocomplete="off"
-                  aria-hidden="true"
-                />
+                <select
+                  class="intro__field"
+                  id="plazo"
+                  name="plazo"
+                  aria-label="Estoy pensando en comprar"
+                  required
+                >
+                  <option
+                    value=""
+                    disabled
+                    selected
+                  >
+                    Estoy pensando en comprar:*
+                  </option>
+                  <option value="DENTRO DE LOS PROXIMOS 30 DIAS">Dentro de 30 días</option>
+                  <option value="EN 2 O 3 MESES">En 2 a 3 meses</option>
+                  <option value="DE 3 A 6 MESES">En 3 a 6 meses</option>
+                  <option value="EN MAS DE 6 MESES">En más de 6 meses</option>
+                </select>
 
                 <p class="intro__consent">
                   Al hacer click en el botón “Enviar”, declaras que has
@@ -420,6 +426,6 @@
     </a>
 
     <script src="./js/mobile-menu.js?v=20261214"></script>
-    <script src="./js/interest-form.js?v=20261215"></script>
+    <script src="./js/lead-form.js?v=20261215"></script>
   </body>
 </html>

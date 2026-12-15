@@ -1,7 +1,8 @@
 // Registration form -> leads API -> thank-you page.
-// The project (Residencial / Hotelero / Senior) comes from the option picked
+// The project (Residencial / Hotelero / Oficinas) comes from the option picked
 // in "Me interesa un apartamento"; each one has its own projectId and its own
-// thank-you page. Used by index.html and the three landing pages.
+// thank-you page. Used by index.html, residencial.html, hotelero.html and
+// oficinas.html (which has no apartment question: <form data-proyecto="Oficinas">).
 (function () {
   const form = document.querySelector(".intro__form");
   if (!form) return;
@@ -14,7 +15,8 @@
   const PROYECTOS = {
     Residencial: { id: 623, gracias: "/gracias-residencial" },
     Hotelero: { id: 631, gracias: "/gracias-hotelero" },
-    Senior: { id: 632, gracias: "/_gracias-senior" }, // Senior pages hidden for now (_ prefix)
+    // ESTACIÓN 77 OFICINAS (code 632, formerly used by the hidden Senior pages)
+    Oficinas: { id: 632, gracias: "/gracias-oficinas" },
   };
 
   // Extra CRM fields (same ids as the reference integration)

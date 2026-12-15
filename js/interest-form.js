@@ -1,7 +1,8 @@
-// Interest registration for Oficinas / Comercial (oficinas.html, comercial.html).
+// Interest registration for Comercial (comercial.html). Oficinas goes to Sinco
+// (js/lead-form.js, project 632).
 // These leads do not go to Sinco: they are appended to a Google Sheet through
 // a Google Apps Script web app (see docs/google-sheets-leads.gs for the setup).
-// The form says which project it is: <form data-interes="Oficinas">
+// The form says which project it is: <form data-interes="Comercial">
 (function () {
   const form = document.querySelector("[data-interest-form]");
   if (!form) return;
@@ -10,7 +11,7 @@
   const SHEET_URL = "";
 
   // Thank-you page of each project
-  const GRACIAS = { Oficinas: "/gracias-oficinas", Comercial: "/gracias-comercial" };
+  const GRACIAS = { Comercial: "/gracias-comercial" };
 
   const nombre = form.querySelector("#nombre");
   const correo = form.querySelector("#email");
