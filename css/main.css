@@ -2327,14 +2327,25 @@ select.intro__field {
     transition: background-color 0.25s ease;
 }
 .model-tabs__tab strong {
-    font-size: var(--fs-subtitle);
+    font-size: clamp(18px, 1.8vw, 26px);
     font-weight: 700;
     line-height: 1.1;
     white-space: nowrap;
 }
 .model-tabs__tab span {
-    font-size: var(--fs-small);
+    font-size: clamp(15px, 1.15vw, 17px);
     line-height: 1.2;
+}
+/* "TIPO X": same look as the plan buttons' label, in bold */
+.model-tabs__type {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+/* Keeps "2 habitaciones" together: on narrow tabs the line breaks after the colon */
+.model-tabs__rooms {
+    font-style: normal;
+    white-space: nowrap;
 }
 .model-tabs__tab:hover {
     background: color-mix(in srgb, var(--accent) 25%, transparent);
