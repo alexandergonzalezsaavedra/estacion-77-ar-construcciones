@@ -2778,15 +2778,12 @@ select.intro__field {
     width: auto;
 }
 .site-footer__estacion-logo {
-    overflow: hidden;
     width: 220px;
-    aspect-ratio: 763 / 168;
 }
 .site-footer__estacion-logo img {
     display: block;
     width: 100%;
     height: auto;
-    transform: translateY(-10.1%);
 }
 .site-footer__apoya {
     display: flex;
